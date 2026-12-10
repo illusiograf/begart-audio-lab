@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0812">
+<title>Dynamic EQ + De-Esser — убрать шипящие и резкость онлайн — Begart Audio Lab</title>
+<meta name="description" content="Бесплатный де-эссер и динамический эквалайзер онлайн: убрать резкие «с», звон тарелок, гул баса. Обработка в браузере.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-root="../" data-page="dyneq">
+<div class="preloader" id="preloader" role="status" aria-label="Загрузка">
+  <div class="preloader__inner">
+    <div class="brand brand--big"><span class="brand-icon">B</span><span class="brand-copy"><strong>Begart</strong><small>AUDIO LAB</small></span></div>
+    <div class="preloader__bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <p>Настраиваем студию</p>
+  </div>
+</div>
+<div class="container" id="top">
+<header class="app-shell" data-shell-header></header>
+<main>
+<section class="hero" aria-label="Dynamic EQ + De-Esser — убрать шипящие и резкость онлайн">
+  <div class="hero-copy">
+    <span class="eyebrow">Begart / тембр по требованию</span>
+    <h1>Резкие «с».<span> Только когда мешают.</span></h1>
+    <p>Де-эссер и две динамические полосы срезают частоту лишь в моменты, когда она выпирает. В остальное время звук остаётся нетронутым.</p>
+  </div>
+  <div class="hero-points"><span>◉ Де-эссер</span><span>◉ 2 полосы</span><span>↓ WAV 24-bit</span></div>
+</section>
+<div id="lab"></div>
+<section class="faq-area" id="faq" hidden>
+  <div class="faq-heading"><div><span class="eyebrow">Звук простыми словами</span><h2>Гид по инструменту</h2>
+    <p>Как работает обработка, с чего начать и где остановиться.</p></div><span class="faq-label">Де-эссер + 2 полосы</span></div>
+  <div class="faq-grid"><details class="preset-guide"><summary><span class="faq-index">★</span> Чем отличается от обычного EQ <span class="faq-chevron">＋</span></summary><div class="faq-body"><p>Обычный эквалайзер режет частоту всё время — вокал может стать тусклым. Динамический включается только на пиках: резкой «с», ударе тарелки, гудящей ноте.</p></div></details>
+<details><summary><span class="faq-index">01</span> Настройка де-эссера <span class="faq-chevron">＋</span></summary><div class="faq-body"><p>Включи «Разницу» и двигай частоту, пока в ней не останутся только шипящие. Затем опускай порог до заметного, но естественного эффекта.</p></div></details>
+<details><summary><span class="faq-index">02</span> Полоса A <span class="faq-chevron">＋</span></summary><div class="faq-body"><p>Удобна для гула 150–300 Гц и «бубнящей» середины.</p></div></details>
+<details><summary><span class="faq-index">03</span> Полоса B <span class="faq-chevron">＋</span></summary><div class="faq-body"><p>Для резкости 2–4 кГц и звона 8–12 кГц.</p></div></details></div>
+</section>
+<section class="benefits-row"><article class="benefit-card"><h3>Файлы остаются у тебя</h3><p>Декодирование, анализ и обработка выполняются в браузере. На сервер ничего не загружается.</p></article><article class="benefit-card"><h3>Слушай «Разницу»</h3><p>В ней должны звучать только проблемные звуки. Слышишь целый вокал — порог слишком низкий.</p></article><article class="benefit-card"><h3>Мягкость важнее силы</h3><p>Срез 4–8 dB обычно достаточен. Больше — и вокал начинает шепелявить.</p></article></section>
+<section class="support-card" data-shell-support></section>
+<footer class="site-footer" data-shell-footer></footer>
+</main>
+</div>
+<script src="../js/dsp.js"></script>
+<script src="../js/common.js"></script>
+<script src="../js/lab.js"></script>
+<script src="tool.js"></script>
+</body>
+</html>

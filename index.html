@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0812">
+<title>Очистка и мастеринг AI-треков онлайн — Begart Audio Lab</title>
+<meta name="description" content="Бесплатная очистка и мастеринг треков Suno и другой AI-музыки прямо в браузере: щелчки, цифровой песок, бас, сатурация, компрессия, лимитер. A/B без пауз, экспорт WAV 24-bit.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-root="./" data-page="master">
+<div class="preloader" id="preloader" role="status" aria-label="Загрузка">
+  <div class="preloader__inner">
+    <div class="brand brand--big"><span class="brand-icon">B</span><span class="brand-copy"><strong>Begart</strong><small>AUDIO LAB</small></span></div>
+    <div class="preloader__bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <p>Настраиваем студию</p>
+  </div>
+</div>
+
+<div class="container" id="top">
+<header class="app-shell" data-shell-header></header>
+
+<main>
+<section class="hero" aria-label="Очистка аудио">
+  <div class="hero-copy">
+    <span class="eyebrow">Begart / очистка и мастеринг</span>
+    <h1>Чище звук.<span> Без лишних слов.</span></h1>
+    <p>Приводим в порядок треки из Suno и других AI-генераторов: убираем щелчки и цифровую шершавость, собираем низ и динамику, а результат сравниваем с оригиналом. Всё считается прямо в браузере.</p>
+  </div>
+  <div class="hero-points" aria-label="Преимущества">
+    <span>◉ Без сервера</span><span>↔ Мгновенное A/B</span><span>↓ WAV 24-bit</span>
+  </div>
+</section>
+
+<a class="all-tools-banner" href="services/" aria-label="Все возможности Begart Audio Lab">
+  <span class="all-tools-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></span>
+  <span class="all-tools-copy"><strong>Не только очистка <span class="all-tools-count">11 инструментов</span></strong><small>Auto Mastering, эквалайзеры, многополосная динамика, лимитер, ремонт трека, стемы и A/B сравнение.</small></span>
+  <b class="all-tools-cta">Все возможности <span aria-hidden="true">↗</span></b>
+</a>
+
+<section class="upload-panel" id="drop" aria-label="Загрузка трека">
+  <input id="file" type="file" accept="audio/*,.wav,.mp3,.m4a,.ogg,.flac" hidden>
+  <div class="upload-art" aria-hidden="true">↥</div>
+  <div class="upload-copy">
+    <span class="eyebrow">Шаг 01 / файл</span>
+    <h2>Брось трек сюда</h2>
+    <p>Или выбери файл кнопкой. Поддерживаются WAV, MP3, M4A, FLAC, OGG — сколько умеет твой браузер.</p>
+  </div>
+  <button class="add-btn" id="pick" type="button">+ Выбрать аудиофайл</button>
+</section>
+
+<section class="action-dock" aria-label="Управление обработкой">
+  <div class="dock-label"><span class="dock-icon">⚡</span><div><strong>Всё готово к запуску?</strong><small>Загрузи файл, выбери пресет или загляни в настройки</small></div></div>
+  <div class="actions">
+    <button class="primary" id="process" type="button" disabled>⚡ Обработать трек</button>
+    <button class="secondary" id="download" type="button" disabled>↓ Скачать WAV</button>
+    <button class="secondary dock-toggle" id="settingsToggle" type="button" aria-controls="settingsPanel" aria-expanded="false">⚙ Настройки</button>
+    <button class="secondary dock-toggle" id="faqToggle" type="button" aria-controls="faq" aria-expanded="false">Гид</button>
+  </div>
+  <div class="dock-progress" role="status"><span id="status">Сначала загрузи трек</span><div class="progress" id="progress" hidden><div id="bar"></div></div></div>
+</section>
+
+<section class="settings-area surface" id="settingsPanel" hidden>
+  <div class="section-header">
+    <div>
+      <span class="eyebrow">DSP цепочка</span>
+      <h2>Настройки обработки</h2>
+      <p class="section-copy">Классическая цепочка, только Adaptive-шумодав или оба вместе. Пресеты и ручные регуляторы работают в классическом и совместном режимах.</p>
+    </div>
+    <button class="secondary small" id="defaults" type="button">Сбросить</button>
+  </div>
+
+  <section class="route" aria-label="Выбор цепочки обработки">
+    <div class="route-title">
+      <span class="eyebrow">Маршрут обработки</span>
+      <h3>Чем будем чистить?</h3>
+      <p>Один алгоритм или оба — переключение не сбрасывает настройки.</p>
+    </div>
+    <div class="route-options" role="group" aria-label="Активные алгоритмы">
+      <button type="button" class="route-option is-active" data-mode="legacy" aria-pressed="true"><strong>Классическая</strong><small>Пресеты и ручные регуляторы</small></button>
+      <button type="button" class="route-option" data-mode="adaptive" aria-pressed="false"><strong>Только Adaptive</strong><small>Без компрессии и лимитера</small></button>
+      <button type="button" class="route-option" data-mode="combined" aria-pressed="false"><strong>Оба вместе</strong><small>Adaptive → выбранный пресет</small></button>
+    </div>
+    <p class="route-caption" id="routeCaption" role="status"></p>
+  </section>
+
+  <div class="legacy-controls" id="legacyControls">
+    <div class="preset-strip" aria-label="Пресеты">
+      <button class="preset-btn active" data-preset="default" type="button">Стандарт</button>
+      <button class="preset-btn" data-preset="soft" type="button">Мягко</button>
+      <button class="preset-btn" data-preset="clean" type="button">Больше чистки</button>
+      <button class="preset-btn" data-preset="dense" type="button">Плотнее</button>
+      <button class="preset-btn" data-preset="plus" type="button">Стандарт+</button>
+      <button class="preset-btn" data-preset="alternate" type="button">Интенсивный мастеринг</button>
+    </div>
+    <div class="preset-note" id="presetNote"></div>
+    <div class="settings">
+      <label class="setting-card setting-toggle">
+        <div class="setting-copy"><span class="setting-index">01</span><div><b>Удаление щелчков</b><small>Находит одиночные цифровые импульсы и аккуратно их заглаживает.</small></div></div>
+        <input id="declick" type="checkbox" checked>
+      </label>
+      <label class="setting-card">
+        <div class="setting-copy"><span class="setting-index">02</span><div><b>Очистка песка</b><small>Приглушает цифровую шершавость, в первую очередь на верхах.</small></div></div>
+        <div class="range"><output id="cleanVal"></output><input id="clean" type="range" min="0" max="100" value="55"></div>
+      </label>
+      <label class="setting-card">
+        <div class="setting-copy"><span class="setting-index">03</span><div><b>Бас в центре</b><small>Сводит низ к моно ниже выбранной частоты — бас звучит собраннее.</small></div></div>
+        <div class="range"><output id="bassVal"></output><input id="bass" type="range" min="0" max="220" step="10" value="150"></div>
+      </label>
+      <label class="setting-card">
+        <div class="setting-copy"><span class="setting-index">04</span><div><b>Сатурация</b><small>Подмешивает мягкие гармоники для тепла и плотности.</small></div></div>
+        <div class="range"><output id="satVal"></output><input id="sat" type="range" min="0" max="50" value="12"></div>
+      </label>
+      <label class="setting-card">
+        <div class="setting-copy"><span class="setting-index">05</span><div><b>Компрессия</b><small>Сглаживает перепады громкости, подача становится ровнее.</small></div></div>
+        <div class="range"><output id="compVal"></output><input id="comp" type="range" min="0" max="100" value="35"></div>
+      </label>
+      <label class="setting-card">
+        <div class="setting-copy"><span class="setting-index">06</span><div><b>Выходной потолок</b><small>Верхняя граница пиков — оставляет запас до 0 dBFS.</small></div></div>
+        <div class="range"><output id="ceilingVal"></output><input id="ceiling" type="range" min="-3" max="-0.3" step="0.1" value="-1"></div>
+      </label>
+    </div>
+  </div>
+
+  <section class="adaptive-panel" id="adaptivePanel" aria-label="Adaptive Spectral Denoise">
+    <div class="adaptive-head">
+      <div class="adaptive-title">
+        <span class="adaptive-kicker">Адаптивная очистка · локально</span>
+        <h3>Adaptive Spectral Denoise <span>2.0</span></h3>
+        <p>Подавляет шум сразу в двух масштабах спектра и старается не трогать атаки ударных, вокал и гармоники. Работает отдельно или перед классической цепочкой.</p>
+      </div>
+      <label class="switch">
+        <input id="adaptiveEnabled" type="checkbox" aria-label="Включить Adaptive Spectral Denoise">
+        <span class="switch-track" aria-hidden="true"></span>
+        <strong id="adaptiveState">Выключено</strong>
+      </label>
+    </div>
+    <div class="adaptive-fields is-disabled" id="adaptiveFields">
+      <label class="adaptive-field">
+        <span class="adaptive-field-name">Область очистки</span>
+        <select id="adaptiveProfile" disabled>
+          <option value="balanced">Универсальная</option>
+          <option value="high">Верхний шум</option>
+          <option value="wide">Широкополосная</option>
+        </select>
+        <small>Универсальная подходит большинству жанров. «Верхний шум» не трогает низ и середину.</small>
+      </label>
+      <label class="adaptive-field">
+        <span class="adaptive-field-name">Сила подавления <output id="adaptiveStrengthVal"></output></span>
+        <input id="adaptiveStrength" type="range" min="0" max="100" value="40" disabled>
+        <small>Стартуй с 25–45%. На больших значениях могут пропасть полезные детали.</small>
+      </label>
+      <label class="adaptive-field">
+        <span class="adaptive-field-name">Защита атак <output id="adaptiveTransientsVal"></output></span>
+        <input id="adaptiveTransients" type="range" min="0" max="100" value="85" disabled>
+        <small>Ослабляет очистку на транзиентах — ударных, щипках, резких согласных.</small>
+      </label>
+    </div>
+    <p class="adaptive-footnote">В режиме «Только Adaptive» пресеты, сатурация, компрессия и лимитер пропускаются. Всегда сверяйся в A/B: шумодав не восстанавливает искажённые генерацией голоса и инструменты.</p>
+  </section>
+
+  <section class="preset-library" aria-label="Мои пресеты">
+    <div class="preset-library-header">
+      <div>
+        <span class="eyebrow">Мои пресеты</span>
+        <h3>Сохрани свой звук</h3>
+        <p>Пресеты хранятся в этом браузере: применяй в один клик, выгружай и загружай JSON. До 40 штук, хранение до года.</p>
+      </div>
+      <span class="preset-year">До 1 года</span>
+    </div>
+    <div class="preset-library-toolbar">
+      <label class="preset-name-wrap"><span>Название пресета</span><input id="presetName" type="text" maxlength="48" placeholder="Например, Lo-fi Warm" autocomplete="off"></label>
+      <button id="saveUserPreset" class="primary" type="button">Сохранить пресет</button>
+      <button id="importUserPreset" class="secondary" type="button">Импорт JSON</button>
+      <input id="presetImportFile" type="file" accept=".json,application/json" hidden>
+    </div>
+    <p id="presetNameWarning" class="preset-name-warning" role="status" hidden></p>
+    <div class="preset-browser">
+      <div class="preset-browser-head">
+        <strong id="presetCount">Мои пресеты · 0/40</strong>
+        <input type="search" id="presetSearch" placeholder="Поиск по названию" autocomplete="off" aria-label="Поиск пресетов">
+      </div>
+      <div id="savedPresetList" class="saved-preset-list" aria-live="polite"></div>
+      <div class="preset-pager" id="presetPager" hidden>
+        <span id="presetPageText"></span>
+        <div><button class="mini" id="presetPrev" type="button">← Назад</button><button class="mini" id="presetNext" type="button">Вперёд →</button></div>
+      </div>
+    </div>
+    <p class="preset-library-status" id="presetLibraryStatus" role="status">Пресеты и последние настройки хранятся в браузере год с момента последнего изменения.</p>
+  </section>
+</section>
+
+<section class="faq-area" id="faq" hidden>
+  <div class="faq-heading">
+    <div>
+      <span class="eyebrow">Звук простыми словами</span>
+      <h2>Гид по настройкам</h2>
+      <p>Что делает каждый регулятор, когда он полезен и где пора остановиться.</p>
+    </div>
+    <span class="faq-label">6 параметров · коротко и по делу</span>
+  </div>
+  <div class="faq-grid">
+    <details class="preset-guide"><summary><span class="faq-index">★</span> Какой пресет выбрать <span class="faq-chevron">＋</span></summary><div class="faq-body">
+      <p><strong>Стандарт</strong> — золотая середина: умеренная очистка и лёгкое уплотнение. Хорош для большинства треков.</p>
+      <p><strong>Мягко</strong> — минимум вмешательства, когда трек и так звучит прилично и хочется сохранить все детали.</p>
+      <p><strong>Больше чистки</strong> — активнее убирает песок и шершавость. Может чуть притушить яркие верха.</p>
+      <p><strong>Плотнее</strong> — больше сатурации и компрессии для треков, которым не хватает тела.</p>
+      <p><strong>Стандарт+</strong> — точнее восстанавливает щелчки и бережнее чистит, защищая атаки. Все регуляторы доступны.</p>
+      <p><strong>Интенсивный мастеринг</strong> — заметная очистка, плотный звук и громкость около −9 LUFS. Параметры зафиксированы, ручные регуляторы отключены.</p>
+      <p><strong>Совет:</strong> сравнивай на одинаковой громкости. Пропадают детали вокала или тарелок — бери пресет помягче.</p>
+    </div></details>
+    <details><summary><span class="faq-index">01</span> Удаление щелчков <span class="faq-chevron">＋</span></summary><div class="faq-body">
+      <p><strong>Как работает:</strong> ищет короткие всплески, которые выбиваются из предсказуемой формы волны, и восстанавливает их по соседним отсчётам.</p>
+      <p><strong>Когда нужно:</strong> слышны клики и треск на склейках. С постоянным фоновым шумом не поможет.</p>
+      <p><strong>Нюанс:</strong> очень резкую атаку ударных алгоритм иногда может принять за щелчок.</p>
+    </div></details>
+    <details><summary><span class="faq-index">02</span> Очистка песка <span class="faq-chevron">＋</span></summary><div class="faq-body">
+      <p><strong>Как работает:</strong> оценивает шумовой «пол» в каждой частотной полосе и приглушает то, что к нему близко, — сильнее всего на верхах.</p>
+      <p><strong>Как крутить:</strong> начни с 20–40% и добавляй, только если артефакты всё ещё слышны.</p>
+      <p><strong>Нюанс:</strong> перебор съедает «воздух» вокала, тарелки и обертоны.</p>
+    </div></details>
+    <details><summary><span class="faq-index">03</span> Бас в центре <span class="faq-chevron">＋</span></summary><div class="faq-body">
+      <p><strong>Как работает:</strong> убирает стерео-разницу ниже выбранной частоты, чтобы бас и бочка стояли по центру.</p>
+      <p><strong>Когда нужно:</strong> низ «плывёт» по панораме или звучит размыто.</p>
+      <p><strong>Нюанс:</strong> слишком высокая частота сужает нижнюю середину, микс становится меньше.</p>
+    </div></details>
+    <details><summary><span class="faq-index">04</span> Сатурация <span class="faq-chevron">＋</span></summary><div class="faq-body">
+      <p><strong>Как работает:</strong> мягкое ограничение формы волны добавляет гармоники — звук теплее и плотнее.</p>
+      <p><strong>Когда нужно:</strong> трек звучит сухо и плоско.</p>
+      <p><strong>Нюанс:</strong> на уже плотных и ярких миксах быстро появляется грязь.</p>
+    </div></details>
+    <details><summary><span class="faq-index">05</span> Компрессия <span class="faq-chevron">＋</span></summary><div class="faq-body">
+      <p><strong>Как работает:</strong> уменьшает разницу между тихими и громкими местами.</p>
+      <p><strong>Как крутить:</strong> 20–40% — хорошая отправная точка.</p>
+      <p><strong>Нюанс:</strong> если барабаны теряют удар или трек начинает «дышать», убавь.</p>
+    </div></details>
+    <details><summary><span class="faq-index">06</span> Выходной потолок <span class="faq-chevron">＋</span></summary><div class="faq-body">
+      <p><strong>Как работает:</strong> лимитер с заглядыванием вперёд не пускает пики выше заданного уровня.</p>
+      <p><strong>Практика:</strong> −1.0 dB — надёжное значение для стримингов и черновых мастеров.</p>
+      <p><strong>Нюанс:</strong> выше — меньше запаса на конвертацию в MP3/AAC, ниже — тише без пользы.</p>
+    </div></details>
+  </div>
+</section>
+
+<section class="workspace surface" id="workspace" hidden>
+  <div class="workspace-head">
+    <div>
+      <span class="eyebrow">Загруженный файл</span>
+      <h2 id="filename">—</h2>
+      <p class="subtle" id="metadata">—</p>
+    </div>
+    <button class="secondary" id="reset" type="button">Другой трек</button>
+  </div>
+  <div class="stats-grid" aria-label="Измерения">
+    <div class="metric-card"><span>Исходник · LUFS-I</span><strong id="lufsIn">—</strong></div>
+    <div class="metric-card"><span>Мастер · LUFS-I</span><strong id="lufsOut">—</strong></div>
+    <div class="metric-card"><span>Изменение · LU</span><strong id="lufsDelta">—</strong></div>
+    <div class="metric-card"><span>Пик мастера · dBFS</span><strong id="peakOut">—</strong></div>
+  </div>
+  <div class="plots">
+    <article class="plot-card"><div class="plothead"><span>01 / Исходник</span><span>20 Hz – 20 kHz</span></div>
+      <div class="spec-frame" data-spec="in"><canvas id="specIn"></canvas><div class="spec-selection"></div><div class="spec-playhead"></div><div class="spec-hit" title="Клик — перемотка · перетаскивание — выделение · двойной клик — снять"></div></div></article>
+    <article class="plot-card"><div class="plothead"><span>02 / Мастер</span><span>Спектр</span></div>
+      <div class="spec-frame" data-spec="out"><canvas id="specOut"></canvas><div class="spec-empty">Появится после обработки</div><div class="spec-selection"></div><div class="spec-playhead"></div><div class="spec-hit"></div></div></article>
+    <article class="plot-card"><div class="plothead"><span>03 / Разница</span><span>Что убрано</span></div>
+      <div class="spec-frame" data-spec="diff"><canvas id="specDiff"></canvas><div class="spec-empty">Появится после обработки</div><div class="spec-selection"></div><div class="spec-playhead"></div><div class="spec-hit"></div></div></article>
+  </div>
+  <div class="transport-card">
+    <div class="tabs">
+      <button class="active" data-track="in" type="button">Исходник</button>
+      <button data-track="out" type="button" disabled>Мастер</button>
+      <button data-track="diff" type="button" disabled>Разница</button>
+    </div>
+    <div class="controls">
+      <button class="play" id="play" type="button" disabled aria-label="Воспроизведение">▶</button>
+      <span id="clock">0:00 / 0:00</span>
+      <input id="seek" type="range" min="0" max="1000" value="0" disabled aria-label="Позиция">
+      <label class="vol">Громкость <input id="volume" type="range" min="0" max="1" step="0.01" value="0.8"></label>
+    </div>
+    <div class="loop-row">
+      <label class="loop-check"><input id="loop" type="checkbox" disabled> <span>Зациклить выделенное</span></label>
+      <span class="region-caption" id="regionCaption">Выдели фрагмент на спектрограмме мышью</span>
+      <button class="secondary small" id="clearRegion" type="button" disabled>Снять выделение</button>
+    </div>
+    <p class="hint">Клик по спектрограмме — перемотка, перетаскивание — выделение фрагмента, двойной клик — сброс. Исходник, мастер и разница переключаются на лету, без остановки и потери позиции. Пробел — пауза.</p>
+  </div>
+</section>
+
+<section class="benefits-row">
+  <article class="benefit-card"><h3>Файлы не покидают компьютер</h3><p>Декодирование, анализ спектра, обработка и сборка WAV выполняются в браузере. На сервер ничего не загружается.</p></article>
+  <article class="benefit-card"><h3>Доверяй ушам</h3><p>Обязательно послушай вкладку «Разница». Если там слышна музыка, а не шум, — очистка слишком сильная.</p></article>
+  <article class="benefit-card"><h3>Очистка, а не реставрация</h3><p>Инструмент снимает часть цифровых артефактов AI-музыки, но не возвращает утраченное качество и не обещает полностью убрать шум.</p></article>
+</section>
+
+<section class="seo-note" id="about" aria-label="О сервисе">
+  <h2>Очистка и мастеринг AI-треков в браузере</h2>
+  <p>Begart Audio Lab — бесплатный инструмент для обработки музыки из Suno, Udio и других генераторов, а также обычных записей. Убирай щелчки и цифровой песок, собирай бас, добавляй тепло и плотность, слушай оригинал, мастер и разницу — и сохраняй результат в WAV 24-bit. Сервис независим и не связан с разработчиками AI-генераторов.</p>
+</section>
+
+<section class="support-card" data-shell-support></section>
+<footer class="site-footer" data-shell-footer></footer>
+</main>
+</div>
+
+<script src="js/dsp.js"></script>
+<script src="js/common.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

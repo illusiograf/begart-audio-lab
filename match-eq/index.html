@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0812">
+<title>Match EQ — тембр по референсу онлайн — Begart Audio Lab</title>
+<meta name="description" content="Бесплатный Match EQ онлайн: подгони тональный баланс трека под референс. Обработка в браузере.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-root="../" data-page="match">
+<div class="preloader" id="preloader" role="status" aria-label="Загрузка">
+  <div class="preloader__inner">
+    <div class="brand brand--big"><span class="brand-icon">B</span><span class="brand-copy"><strong>Begart</strong><small>AUDIO LAB</small></span></div>
+    <div class="preloader__bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <p>Настраиваем студию</p>
+  </div>
+</div>
+<div class="container" id="top">
+<header class="app-shell" data-shell-header></header>
+<main>
+<section class="hero" aria-label="Match EQ — тембр по референсу онлайн">
+  <div class="hero-copy">
+    <span class="eyebrow">Begart / по образцу</span>
+    <h1>Звучи как референс.<span> По спектру.</span></h1>
+    <p>Загрузи свой трек и трек-образец. Анализ сравнит их средние спектры и плавно подтянет тембр твоего трека к референсу.</p>
+  </div>
+  <div class="hero-points"><span>◉ 2 файла</span><span>◉ 1/6 октавы</span><span>↓ WAV 24-bit</span></div>
+</section>
+<div id="lab"></div>
+<section class="faq-area" id="faq" hidden>
+  <div class="faq-heading"><div><span class="eyebrow">Звук простыми словами</span><h2>Гид по инструменту</h2>
+    <p>Как работает обработка, с чего начать и где остановиться.</p></div><span class="faq-label">Подбор по образцу</span></div>
+  <div class="faq-grid"><details class="preset-guide"><summary><span class="faq-index">★</span> Какой референс выбрать <span class="faq-chevron">＋</span></summary><div class="faq-body"><p>Трек того же жанра, с похожим составом инструментов и звучанием, которое тебе нравится. Сравнивать рок с электроникой бессмысленно.</p></div></details>
+<details><summary><span class="faq-index">01</span> Сила и сглаживание <span class="faq-chevron">＋</span></summary><div class="faq-body"><p>70% силы и среднее сглаживание — надёжный старт. Детальное сглаживание точнее, но может добавить призвуки.</p></div></details>
+<details><summary><span class="faq-index">02</span> Ограничения <span class="faq-chevron">＋</span></summary><div class="faq-body"><p>Максимальный подъём и срез не дают кривой уйти в крайности на отдельных частотах.</p></div></details>
+<details><summary><span class="faq-index">03</span> Громкость референса <span class="faq-chevron">＋</span></summary><div class="faq-body"><p>Включи «Громкость как у референса», чтобы сразу сравнить треки на одном уровне.</p></div></details></div>
+</section>
+<section class="benefits-row"><article class="benefit-card"><h3>Файлы остаются у тебя</h3><p>Декодирование, анализ и обработка выполняются в браузере. На сервер ничего не загружается.</p></article><article class="benefit-card"><h3>Тембр, а не микс</h3><p>Match EQ переносит общий баланс частот. Баланс инструментов внутри микса он не изменит.</p></article><article class="benefit-card"><h3>Проверяй на слух</h3><p>Кривая — подсказка, а не истина. Если стало хуже — уменьши силу.</p></article></section>
+<section class="support-card" data-shell-support></section>
+<footer class="site-footer" data-shell-footer></footer>
+</main>
+</div>
+<script src="../js/dsp.js"></script>
+<script src="../js/common.js"></script>
+<script src="../js/lab.js"></script>
+<script src="tool.js"></script>
+</body>
+</html>
