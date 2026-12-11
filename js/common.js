@@ -30,19 +30,19 @@
   function renderHeader() {
     const h = document.querySelector('[data-shell-header]');
     if (!h) return;
-    const items = TOOLS.map(t => `<a href="${ROOT}${t.path}" class="${t.id === PAGE ? 'active' : ''}"><b>${t.name}</b><small>${t.desc}</small></a>`).join('');
+    const items = TOOLS.map(t => `<a href="${ROOT}${t.path}index.html" class="${t.id === PAGE ? 'active' : ''}"><b>${t.name}</b><small>${t.desc}</small></a>`).join('');
     h.innerHTML = `
       <div class="topbar">
-        <a class="brand" href="${ROOT}">${brandHTML}</a>
+        <a class="brand" href="${ROOT}index.html">${brandHTML}</a>
         <button class="burger" type="button" aria-label="Меню" aria-expanded="false">☰</button>
         <nav class="nav">
-          <a href="${ROOT}" class="${PAGE === 'master' ? 'active' : ''}">Очистка</a>
-          <a href="${ROOT}auto-mastering/" class="${PAGE === 'auto' ? 'active' : ''}">Auto Mastering</a>
+          <a href="${ROOT}index.html" class="${PAGE === 'master' ? 'active' : ''}">Очистка</a>
+          <a href="${ROOT}auto-mastering/index.html" class="${PAGE === 'auto' ? 'active' : ''}">Auto Mastering</a>
           <div class="nav-drop">
             <button type="button" class="nav-drop-btn ${TOOLS.some(t => t.id === PAGE && !['master', 'auto'].includes(PAGE)) ? 'active' : ''}" aria-expanded="false">Инструменты ▾</button>
             <div class="nav-menu">${items}</div>
           </div>
-          <a href="${ROOT}services/" class="${PAGE === 'services' ? 'active' : ''}">Все возможности</a>
+          <a href="${ROOT}services/index.html" class="${PAGE === 'services' ? 'active' : ''}">Все возможности</a>
         </nav>
       </div>`;
     const burger = h.querySelector('.burger'), nav = h.querySelector('.nav');
@@ -56,12 +56,12 @@
     const f = document.querySelector('[data-shell-footer]');
     if (f) {
       const cols = Object.entries(GROUPS).map(([g, title]) =>
-        `<div><h4>${title}</h4>${TOOLS.filter(t => t.group === g).map(t => `<a href="${ROOT}${t.path}">${t.name}</a>`).join('')}</div>`).join('');
+        `<div><h4>${title}</h4>${TOOLS.filter(t => t.group === g).map(t => `<a href="${ROOT}${t.path}index.html">${t.name}</a>`).join('')}</div>`).join('');
       f.innerHTML = `
         <div class="footer-top">
-          <div class="footer-brand"><a class="brand" href="${ROOT}">${brandHTML}</a>
+          <div class="footer-brand"><a class="brand" href="${ROOT}index.html">${brandHTML}</a>
             <p>Бесплатные инструменты для звука. Вся обработка — на твоём устройстве, файлы никуда не загружаются.</p>
-            <a class="footer-all" href="${ROOT}services/">Все возможности ↗</a></div>
+            <a class="footer-all" href="${ROOT}services/index.html">Все возможности ↗</a></div>
           <div class="footer-cols">${cols}</div>
         </div>
         <div class="footer-bottom"><span>© 2026 Begart Music</span><span>Без регистрации · без подписок · без серверной обработки</span></div>`;
